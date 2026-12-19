@@ -8,7 +8,8 @@
 **Student No:** `2024502162`  
 **Mandatory Visible Attribution:** `Developed by Muhammet Enes Kostuk (2024502162), Fall 2026`  
 **Superset Chart Display Name:** `Muhammet Enes Kostuk - AetherSense Chart`  
-**GitHub Repository:** https://github.com/eneskostuk/aethersense-monitoring-suite
+**GitHub Repository:** https://github.com/eneskostuk/aethersense-monitoring-suite  
+**YouTube Demo Video (1:30 Full HD):** https://youtu.be/4scASvM4or0
 
 ---
 
@@ -43,7 +44,7 @@ Per the assignment instructions (*"If you think you deserve a bonus, please indi
 | **Good code** | 1–3 | Implemented | Strict TypeScript (`tsconfig.base.json`), modular shared package architecture, ESLint & Prettier configs, zero external runtime dependencies, error boundaries, and CI workflow. |
 | **Documentation** | 1 | Implemented | Complete README, research methodology paper, Superset guide, submission checklist, exported dashboard JSON, and demo script. |
 | **GitHub** | 1 | Implemented | Public repository: https://github.com/eneskostuk/aethersense-monitoring-suite with `.gitignore`, `LICENSE`, and GitHub Actions CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)). |
-| **YouTube** | 1 | Ready | 90-second timed storyboard + narration + YouTube metadata template in [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md). *(Add your live YouTube URL after uploading.)* |
+| **YouTube** | 1 | Implemented | 90-second Full HD demo video published on YouTube: https://youtu.be/4scASvM4or0 (script in [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md)). |
 
 ---
 
@@ -182,8 +183,17 @@ Full step-by-step instructions matching the course assignment PDF (including the
 
 ![AetherSense Preview Studio and Superset Chart Plugin](docs/screenshots/preview-studio.png)
 
-- **Superset Chart Picker Screenshot:** *(capture showing `Muhammet Enes Kostuk - AetherSense Chart` and save to `docs/screenshots/superset-chart-picker.png`)*
-- **YouTube Demo Video (1–2 min):** *(upload `aethersense-demo.mp4` and add your unlisted/public YouTube link here)*
+### Apache Superset 4.1 Chart Plugin Picker (`Muhammet Enes Kostuk - AetherSense Chart`)
+
+![Apache Superset 4.1 Chart Picker](docs/screenshots/superset-chart-picker.png)
+
+### Apache Superset 4.1 Explore Editor (Custom Control Panel & Student Attribution)
+
+![Apache Superset 4.1 Explore Editor](docs/screenshots/superset-chart-rendered.png)
+
+### Demo Video (1:30 Full HD — YouTube)
+
+- **Watch on YouTube:** https://youtu.be/4scASvM4or0
 
 ## License
 

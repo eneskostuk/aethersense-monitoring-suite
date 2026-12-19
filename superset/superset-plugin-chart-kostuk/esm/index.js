@@ -1,6 +1,7 @@
 /* Auto-generated ESM build for superset-plugin-chart-kostuk */
 import React from 'react';
 import { t, ChartMetadata, ChartPlugin } from '@superset-ui/core';
+import thumbnail from '../src/images/thumbnail.png';
 function createAetherSenseCore() {
 // --- stats.ts ---
 /**
@@ -1999,6 +2000,7 @@ export class SupersetPluginChartKostuk extends ChartPlugin {
       description: t('AetherSense client-side Adaptive Conformal anomaly detection, causal root-cause explainer, and live WebSocket telemetry chart. Developed by Muhammet Enes Kostuk (2024502162), Fall 2026.'),
       name: t(CHART_DISPLAY_NAME),
       tags: [t('AI'), t('Anomaly'), t('Conformal'), t('WebSocket'), t('Time Series'), t('MIS 233')],
+      thumbnail,
     });
     super({
       buildQuery,
