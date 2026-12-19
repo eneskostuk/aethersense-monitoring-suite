@@ -1,5 +1,7 @@
 # AetherSense: Client-Side Conformal Anomaly Detection & Causal Root-Cause Telemetry Suite
 
+[![AetherSense CI](https://github.com/eneskostuk/aethersense-monitoring-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/eneskostuk/aethersense-monitoring-suite/actions/workflows/ci.yml)
+
 **Course:** MIS 233.01 Advanced Web Development — Boğaziçi University  
 **Term:** Fall 2026  
 **Author (Solo):** **Muhammet Enes Kostuk**  
