@@ -174,7 +174,10 @@ Full step-by-step instructions matching the course assignment PDF (including the
 
 ## Screenshots & Demo Video
 
-- **Grafana Dashboard Screenshot:** *(capture after `docker compose up` and save to `docs/screenshots/grafana-dashboard.png`)*
+### Grafana 11.3.0 Live Dashboard (All 4 Custom Plugins + Live WebSocket + Built-in TestData)
+
+![AetherSense Grafana 11.3.0 Dashboard](docs/screenshots/grafana-dashboard.png)
+
 - **Superset Chart Picker Screenshot:** *(capture showing `Muhammet Enes Kostuk - AetherSense Chart` and save to `docs/screenshots/superset-chart-picker.png`)*
 - **Live Preview Studio Screenshot:** *(capture `http://localhost:8090` and save to `docs/screenshots/preview-studio.png`)*
 - **YouTube Demo Video (1–2 min):** *(add your unlisted/public YouTube link here)*

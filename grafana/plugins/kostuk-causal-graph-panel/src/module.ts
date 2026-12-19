@@ -164,8 +164,13 @@ export function createCausalGraphPanelComponent(React: any, aiCore: any) {
             const sy = p1.y + uy * padStart;
             const ex = p2.x - ux * padEnd;
             const ey = p2.y - uy * padEnd;
-            const mx = (sx + ex) / 2 - uy * 14;
-            const my = (sy + ey) / 2 + ux * 14;
+            // Offset edge control & label cleanly so diagonal crossing pairs never collide.
+            const curveSign = e.from < e.to ? 1 : -1;
+            const curveOffset = Math.abs(dx) > 120 && Math.abs(dy) > 40 ? 28 * curveSign : 16 * curveSign;
+            const mx = (sx + ex) / 2 - uy * curveOffset;
+            const my = (sy + ey) / 2 + ux * curveOffset;
+            const labelX = (sx + ex) / 2 - uy * (curveOffset * 1.15) + (Math.abs(ux) < 0.35 ? 24 * curveSign : 0);
+            const labelY = (sy + ey) / 2 + ux * (curveOffset * 1.15) + (Math.abs(uy) < 0.35 ? 16 * curveSign : 0);
             const highlighted = isEdgeHighlighted(e);
             const stroke =
               selectedNode && e.from === selectedNode
@@ -189,9 +194,9 @@ export function createCausalGraphPanelComponent(React: any, aiCore: any) {
               React.createElement(
                 'rect',
                 {
-                  x: mx - 30,
-                  y: my - 9,
-                  width: 60,
+                  x: labelX - 31,
+                  y: labelY - 9,
+                  width: 62,
                   height: 17,
                   rx: 5,
                   fill: '#020617',
@@ -202,8 +207,8 @@ export function createCausalGraphPanelComponent(React: any, aiCore: any) {
               React.createElement(
                 'text',
                 {
-                  x: mx,
-                  y: my + 3,
+                  x: labelX,
+                  y: labelY + 3,
                   textAnchor: 'middle',
                   fill: '#e2e8f0',
                   fontSize: 9.5,

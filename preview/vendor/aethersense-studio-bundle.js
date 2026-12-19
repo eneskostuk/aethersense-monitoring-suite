@@ -2738,10 +2738,11 @@ function createAetherSensePanelComponent(React     , aiCore     ) {
                 strokeWidth: 1,
               })
             : null,
-          // CUSUM Change-point vertical indicators
+          // CUSUM Change-point vertical indicators (capped to avoid visual clutter on very long series)
           ...(showChangePoints
             ? pts
                 .filter((p     ) => p.scores.isChangePoint)
+                .slice(-10)
                 .map((p     ) =>
                   React.createElement('line', {
                     key: `cp-${p.index}`,
@@ -2750,8 +2751,8 @@ function createAetherSensePanelComponent(React     , aiCore     ) {
                     y1: padT,
                     y2: padT + plotH,
                     stroke: '#f59e0b',
-                    strokeOpacity: 0.55,
-                    strokeWidth: 1.5,
+                    strokeOpacity: 0.5,
+                    strokeWidth: 1.4,
                     strokeDasharray: '4 3',
                   })
                 )
@@ -3278,8 +3279,13 @@ function createCausalGraphPanelComponent(React     , aiCore     ) {
             const sy = p1.y + uy * padStart;
             const ex = p2.x - ux * padEnd;
             const ey = p2.y - uy * padEnd;
-            const mx = (sx + ex) / 2 - uy * 14;
-            const my = (sy + ey) / 2 + ux * 14;
+            // Offset edge control & label cleanly so diagonal crossing pairs never collide.
+            const curveSign = e.from < e.to ? 1 : -1;
+            const curveOffset = Math.abs(dx) > 120 && Math.abs(dy) > 40 ? 28 * curveSign : 16 * curveSign;
+            const mx = (sx + ex) / 2 - uy * curveOffset;
+            const my = (sy + ey) / 2 + ux * curveOffset;
+            const labelX = (sx + ex) / 2 - uy * (curveOffset * 1.15) + (Math.abs(ux) < 0.35 ? 24 * curveSign : 0);
+            const labelY = (sy + ey) / 2 + ux * (curveOffset * 1.15) + (Math.abs(uy) < 0.35 ? 16 * curveSign : 0);
             const highlighted = isEdgeHighlighted(e);
             const stroke =
               selectedNode && e.from === selectedNode
@@ -3303,9 +3309,9 @@ function createCausalGraphPanelComponent(React     , aiCore     ) {
               React.createElement(
                 'rect',
                 {
-                  x: mx - 30,
-                  y: my - 9,
-                  width: 60,
+                  x: labelX - 31,
+                  y: labelY - 9,
+                  width: 62,
                   height: 17,
                   rx: 5,
                   fill: '#020617',
@@ -3316,8 +3322,8 @@ function createCausalGraphPanelComponent(React     , aiCore     ) {
               React.createElement(
                 'text',
                 {
-                  x: mx,
-                  y: my + 3,
+                  x: labelX,
+                  y: labelY + 3,
                   textAnchor: 'middle',
                   fill: '#e2e8f0',
                   fontSize: 9.5,
@@ -3502,7 +3508,7 @@ function createBenchmarkPanelComponent(React     , aiCore     ) {
           React.createElement(
             'div',
             { style: { fontSize: 11, color: '#94a3b8' } },
-            `Mean ACI Coverage: ${(report.meanCoverage * 100).toFixed(1)}% (target ${((1 - alpha) * 100).toFixed(0)}%) • Root-Cause Acc: ${(report.rootCauseAccuracy * 100).toFixed(0)}% • ${report.meanRuntimeMs.toFixed(1)} ms`
+            `Mean ACI Coverage: ${(report.meanCoverage * 100).toFixed(1)}% (target ${((1 - alpha) * 100).toFixed(0)}%) • Root-Cause Acc: ${(report.rootCauseAccuracy * 100).toFixed(0)}% • ${report.meanRuntimeMs < 0.1 ? '<0.1' : report.meanRuntimeMs.toFixed(1)} ms`
           )
         ),
         React.createElement(
@@ -3515,11 +3521,15 @@ function createBenchmarkPanelComponent(React     , aiCore     ) {
               onChange: (e     ) => setSelectedScenario(e.target.value),
               style: {
                 background: '#0f172a',
-                color: '#e2e8f0',
-                border: '1px solid #334155',
+                color: '#f1f5f9',
+                colorScheme: 'dark',
+                border: '1px solid #475569',
                 borderRadius: 5,
-                padding: '3px 7px',
+                padding: '3px 8px',
                 fontSize: 11,
+                height: 26,
+                minWidth: 168,
+                lineHeight: '18px',
               },
             },
             React.createElement('option', { value: 'all' }, 'All 6 Scenarios (Aggregate)'),

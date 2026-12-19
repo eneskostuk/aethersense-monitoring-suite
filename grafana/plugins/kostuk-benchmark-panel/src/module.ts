@@ -78,7 +78,7 @@ export function createBenchmarkPanelComponent(React: any, aiCore: any) {
           React.createElement(
             'div',
             { style: { fontSize: 11, color: '#94a3b8' } },
-            `Mean ACI Coverage: ${(report.meanCoverage * 100).toFixed(1)}% (target ${((1 - alpha) * 100).toFixed(0)}%) • Root-Cause Acc: ${(report.rootCauseAccuracy * 100).toFixed(0)}% • ${report.meanRuntimeMs.toFixed(1)} ms`
+            `Mean ACI Coverage: ${(report.meanCoverage * 100).toFixed(1)}% (target ${((1 - alpha) * 100).toFixed(0)}%) • Root-Cause Acc: ${(report.rootCauseAccuracy * 100).toFixed(0)}% • ${report.meanRuntimeMs < 0.1 ? '<0.1' : report.meanRuntimeMs.toFixed(1)} ms`
           )
         ),
         React.createElement(
@@ -91,11 +91,15 @@ export function createBenchmarkPanelComponent(React: any, aiCore: any) {
               onChange: (e: any) => setSelectedScenario(e.target.value),
               style: {
                 background: '#0f172a',
-                color: '#e2e8f0',
-                border: '1px solid #334155',
+                color: '#f1f5f9',
+                colorScheme: 'dark',
+                border: '1px solid #475569',
                 borderRadius: 5,
-                padding: '3px 7px',
+                padding: '3px 8px',
                 fontSize: 11,
+                height: 26,
+                minWidth: 168,
+                lineHeight: '18px',
               },
             },
             React.createElement('option', { value: 'all' }, 'All 6 Scenarios (Aggregate)'),

@@ -368,7 +368,11 @@ function createTelemetryServer(options = {}) {
       const handleInject = (scenario, duration) => {
         const result = sim.inject(scenario, duration);
         broadcast({ type: 'scenario_changed', ...result });
-        sendJson(res, 200, { ok: true, ...result });
+        sendJson(res, 200, {
+          ok: true,
+          author: 'Muhammet Enes Kostuk (2024502162), Fall 2026',
+          ...result,
+        });
       };
 
       if (req.method === 'POST') {
@@ -401,7 +405,11 @@ function createTelemetryServer(options = {}) {
       sim.activeScenario = 'normal';
       sim.scenarioAge = 0;
       broadcast({ type: 'scenario_changed', scenario: 'normal' });
-      sendJson(res, 200, { ok: true, activeScenario: 'normal' });
+      sendJson(res, 200, {
+        ok: true,
+        author: 'Muhammet Enes Kostuk (2024502162), Fall 2026',
+        activeScenario: 'normal',
+      });
       return;
     }
 

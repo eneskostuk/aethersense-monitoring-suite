@@ -489,10 +489,11 @@ export function createAetherSensePanelComponent(React: any, aiCore: any) {
                 strokeWidth: 1,
               })
             : null,
-          // CUSUM Change-point vertical indicators
+          // CUSUM Change-point vertical indicators (capped to avoid visual clutter on very long series)
           ...(showChangePoints
             ? pts
                 .filter((p: any) => p.scores.isChangePoint)
+                .slice(-10)
                 .map((p: any) =>
                   React.createElement('line', {
                     key: `cp-${p.index}`,
@@ -501,8 +502,8 @@ export function createAetherSensePanelComponent(React: any, aiCore: any) {
                     y1: padT,
                     y2: padT + plotH,
                     stroke: '#f59e0b',
-                    strokeOpacity: 0.55,
-                    strokeWidth: 1.5,
+                    strokeOpacity: 0.5,
+                    strokeWidth: 1.4,
                     strokeDasharray: '4 3',
                   })
                 )
