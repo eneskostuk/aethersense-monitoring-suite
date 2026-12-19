@@ -313,6 +313,7 @@
           const isSvg = inSvg || SVG_TAGS.has(vnode.type);
           const el = isSvg ? document.createElementNS(SVG_NS, vnode.type) : document.createElement(vnode.type);
           const props = vnode.props || {};
+          const SVG_CAMEL_KEEP = new Set(['viewBox', 'preserveAspectRatio', 'markerWidth', 'markerHeight', 'refX', 'refY']);
           for (const [key, val] of Object.entries(props)) {
             if (key === 'key' || key === 'children' || val === undefined || val === null) continue;
             if (key === 'style') {
@@ -327,7 +328,10 @@
             } else if (typeof val === 'boolean') {
               if (val) el.setAttribute(key, '');
             } else {
-              el.setAttribute(key, String(val));
+              const attrName = isSvg && !SVG_CAMEL_KEEP.has(key)
+                ? key.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
+                : key;
+              el.setAttribute(attrName, String(val));
             }
           }
           vnode.children.forEach((c) => el.appendChild(toDom(c, isSvg)));

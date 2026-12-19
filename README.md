@@ -178,9 +178,12 @@ Full step-by-step instructions matching the course assignment PDF (including the
 
 ![AetherSense Grafana 11.3.0 Dashboard](docs/screenshots/grafana-dashboard.png)
 
+### Live Preview Studio + Apache Superset 4.1 Chart Plugin Preview
+
+![AetherSense Preview Studio and Superset Chart Plugin](docs/screenshots/preview-studio.png)
+
 - **Superset Chart Picker Screenshot:** *(capture showing `Muhammet Enes Kostuk - AetherSense Chart` and save to `docs/screenshots/superset-chart-picker.png`)*
-- **Live Preview Studio Screenshot:** *(capture `http://localhost:8090` and save to `docs/screenshots/preview-studio.png`)*
-- **YouTube Demo Video (1–2 min):** *(add your unlisted/public YouTube link here)*
+- **YouTube Demo Video (1–2 min):** *(upload `aethersense-demo.mp4` and add your unlisted/public YouTube link here)*
 
 ## License
 
