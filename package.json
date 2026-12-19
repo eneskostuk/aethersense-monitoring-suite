@@ -1,0 +1,33 @@
+{
+  "name": "aethersense-monitoring-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AetherSense: Client-Side Conformal Anomaly Detection & Causal Root-Cause Telemetry Suite for Grafana and Apache Superset. Developed by Muhammet Enes Kostuk (2024502162), Fall 2026.",
+  "author": "Muhammet Enes Kostuk (2024502162)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "test": "node --test packages/aethersense-ai/tests/ai-core.test.mjs scripts/tests/server-and-plugins.test.mjs scripts/tests/preview-smoke.test.mjs superset/superset-plugin-chart-kostuk/test/superset-plugin.test.mjs",
+    "benchmark": "node scripts/run-benchmark.mjs",
+    "verify": "node scripts/verify-submission.mjs",
+    "server": "node server/ws-telemetry-server.js",
+    "preview": "node preview/serve.js",
+    "demo": "node preview/serve.js --with-telemetry",
+    "check": "npm run build && npm run test && npm run verify && npm run benchmark"
+  },
+  "keywords": [
+    "grafana",
+    "grafana-plugin",
+    "superset",
+    "superset-chart-plugin",
+    "websocket",
+    "anomaly-detection",
+    "conformal-prediction",
+    "causal-inference",
+    "time-series",
+    "mis-233"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "AetherSense AI Panel (Muhammet Enes Kostuk)",
+  "id": "kostuk-aethersense-panel",
+  "info": {
+    "description": "Client-side Adaptive Conformal Inference (ACI) anomaly detection, ensemble scoring, CUSUM change-point detection, live WebSocket streaming, interactive hover/click inspection, and causal insights. Developed by Muhammet Enes Kostuk (2024502162), Fall 2026.",
+    "author": {
+      "name": "Muhammet Enes Kostuk (2024502162)",
+      "url": "https://github.com/eneskostuk/aethersense-monitoring-suite"
+    },
+    "keywords": ["ai", "anomaly-detection", "conformal", "websocket", "time-series", "kostuk"],
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "1.0.0",
+    "updated": "2026-12-19"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}

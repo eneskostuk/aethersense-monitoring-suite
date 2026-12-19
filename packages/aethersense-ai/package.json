@@ -1,0 +1,13 @@
+{
+  "name": "@aethersense/ai-core",
+  "version": "1.0.0",
+  "description": "Zero-dependency client-side ensemble anomaly detection, Adaptive Conformal Inference (ACI), and causal lag root-cause engine.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "author": "Muhammet Enes Kostuk (2024502162)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/ai-core.test.mjs"
+  }
+}

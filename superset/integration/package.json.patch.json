@@ -1,0 +1,6 @@
+{
+  "_comment": "Add this line to dependencies in /app/superset-frontend/package.json (PDF page 8)",
+  "dependencies": {
+    "superset-plugin-chart-kostuk": "file:./packages/superset-plugin-chart-kostuk"
+  }
+}

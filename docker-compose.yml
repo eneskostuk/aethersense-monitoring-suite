@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  telemetry:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: aethersense_telemetry
+    ports:
+      - '8091:8091'
+    environment:
+      - PORT=8091
+      - TICK_MS=1000
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:11.3.0
+    container_name: aethersense_grafana
+    depends_on:
+      - telemetry
+    ports:
+      - '3000:3000'
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+      - GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=kostuk-aethersense-datasource,kostuk-aethersense-panel,kostuk-causal-graph-panel,kostuk-benchmark-panel
+      - GF_INSTALL_PLUGINS=
+      - GF_USERS_DEFAULT_THEME=dark
+    volumes:
+      - ./grafana/plugins:/var/lib/grafana/plugins:ro
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    restart: unless-stopped

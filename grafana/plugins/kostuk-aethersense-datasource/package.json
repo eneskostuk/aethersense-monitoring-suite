@@ -1,0 +1,17 @@
+{
+  "name": "kostuk-aethersense-datasource",
+  "version": "1.0.0",
+  "description": "Grafana Data Source Plugin for AetherSense live WebSocket, REST JSON/CSV, and synthetic fault telemetry. Developed by Muhammet Enes Kostuk (2024502162).",
+  "author": "Muhammet Enes Kostuk (2024502162)",
+  "license": "MIT",
+  "scripts": {
+    "build": "node ../../../scripts/build-all.mjs",
+    "test": "node --test ../../../scripts/tests/server-and-plugins.test.mjs"
+  },
+  "peerDependencies": {
+    "@grafana/data": ">=10.0.0",
+    "@grafana/runtime": ">=10.0.0",
+    "@grafana/ui": ">=10.0.0",
+    "react": ">=18.0.0"
+  }
+}

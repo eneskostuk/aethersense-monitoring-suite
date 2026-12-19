@@ -1,0 +1,17 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+# Keep built dist/esm/lib artifacts committed so Grafana loads plugins immediately!
+!grafana/plugins/*/dist/
+!superset/superset-plugin-chart-kostuk/esm/
+!superset/superset-plugin-chart-kostuk/lib/
+superset-repo/
+.vscode/
+.idea/
+tmp/
+*.mp4
+*.mkv

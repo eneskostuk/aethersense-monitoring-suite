@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherSense Studio — Grafana & Superset Plugins | Muhammet Enes Kostuk (2024502162)</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --surface: #0b1120;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --rose: #f43f5e;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #0f172a 0%, #050814 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 8, 20, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .author-pill {
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.45);
+      color: #7dd3fc;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .toolbar {
+      max-width: 1460px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    button.ctrl {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.ctrl:hover { border-color: var(--accent); color: #f8fafc; }
+    button.ctrl.active { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: #f8fafc; }
+    button.ctrl.danger { border-color: rgba(244, 63, 94, 0.55); color: #fda4af; }
+    button.ctrl.danger:hover { background: rgba(244, 63, 94, 0.18); }
+    main {
+      max-width: 1460px;
+      margin: 14px auto 34px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .card-header {
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .card-header strong { color: #f1f5f9; }
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+    @media (max-width: 1080px) { .span-6 { grid-column: span 12; } }
+    .superset-picker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.6);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .superset-picker img {
+      width: 144px;
+      height: 96px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    #ds-output {
+      margin: 0;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      max-height: 150px;
+      overflow: auto;
+      background: #020617;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/assets/logo-kostuk-aethersense-panel.svg" alt="AetherSense Logo" />
+      <div>
+        <h1>AetherSense Studio — Grafana &amp; Superset Plugin Suite</h1>
+        <p>MIS 233.01 Advanced Web Development, Boğaziçi University • Client-Side AI + Adaptive Conformal Inference + Causal DAG + Live WebSocket</p>
+      </div>
+    </div>
+    <div class="author-pill">Developed by Muhammet Enes Kostuk (2024502162), Fall 2026</div>
+  </header>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <span style="font-size:12px;color:#94a3b8;font-weight:600;">Fault Scenario:</span>
+      <button class="ctrl active" data-scenario="cascading_failure">Cascading Failure</button>
+      <button class="ctrl" data-scenario="spike">Spike</button>
+      <button class="ctrl" data-scenario="step_shift">Step Shift</button>
+      <button class="ctrl" data-scenario="drift">Drift</button>
+      <button class="ctrl" data-scenario="oscillation">Oscillation</button>
+      <button class="ctrl" data-scenario="normal">Normal</button>
+    </div>
+    <div class="btn-group">
+      <span id="ws-indicator" style="font-size:12px;color:#94a3b8;"><span class="status-dot" style="background:#64748b;"></span>Checking WS Server...</span>
+      <button class="ctrl danger" id="btn-inject-ws">⚡ Inject Live Cascade (WS)</button>
+      <button class="ctrl" id="btn-test-rest">Test REST JSON</button>
+      <button class="ctrl" id="btn-test-csv">Test REST CSV</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="card span-12">
+      <div class="card-header">
+        <strong>Grafana Primary Panel Plugin — <code>kostuk-aethersense-panel</code></strong>
+        <span>Adaptive Conformal Prediction (ACI) + Hover Crosshair + Click-to-Inspect + JSON/CSV Export</span>
+      </div>
+      <div id="mount-primary" style="height:430px;"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-header">
+        <strong>Grafana Additional Panel #1 — <code>kostuk-causal-graph-panel</code></strong>
+        <span>Granger-Style Lagged Causal DAG</span>
+      </div>
+      <div id="mount-causal" style="height:375px;"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-header">
+        <strong>Grafana Additional Panel #2 — <code>kostuk-benchmark-panel</code></strong>
+        <span>Live Ablation Study (Precision / Recall / F1 / Coverage)</span>
+      </div>
+      <div id="mount-benchmark" style="height:375px;"></div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-header">
+        <strong>Apache Superset 4.1 Chart Plugin — <code>superset-plugin-chart-kostuk</code></strong>
+        <span>Registered Name: <strong>Muhammet Enes Kostuk - AetherSense Chart</strong></span>
+      </div>
+      <div class="superset-picker">
+        <img src="/assets/superset-thumbnail.png" alt="Superset Chart Thumbnail" />
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#f8fafc;">Select a visualization type → Muhammet Enes Kostuk - AetherSense Chart</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Package: <code>superset-plugin-chart-kostuk</code> • Key: <code>ext-kostuk-aethersense</code> • Category: AI &amp; Telemetry</div>
+          <div style="font-size:11.5px;color:#7dd3fc;margin-top:6px;">Thumbnail generated directly from build pipeline (<code>src/images/thumbnail.png</code>). Live chart below uses the compiled plugin component.</div>
+        </div>
+      </div>
+      <div id="mount-superset" style="height:340px;"></div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-header">
+        <strong>Grafana Data Source Plugin Diagnostics — <code>kostuk-aethersense-datasource</code></strong>
+        <span>REST JSON / REST CSV / WebSocket / Offline Fallback Tester</span>
+      </div>
+      <pre id="ds-output">Ready. Click "Test REST JSON", "Test REST CSV", or "⚡ Inject Live Cascade (WS)" to verify live endpoints on http://localhost:8091 (run `npm run demo` to launch both Preview + Telemetry server).</pre>
+    </section>
+  </main>
+
+  <script src="/vendor/aethersense-studio-bundle.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Minimal Zero-Dependency React-Compatible Runtime (supports SVG + Hooks) ---
+      const Fragment = Symbol('Fragment');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const SVG_TAGS = new Set(['svg', 'g', 'path', 'line', 'circle', 'ellipse', 'rect', 'text', 'defs', 'marker', 'title', 'polygon']);
+
+      function createElement(type, props, ...children) {
+        const flat = [];
+        const push = (c) => {
+          if (Array.isArray(c)) c.forEach(push);
+          else if (c !== null && c !== undefined && c !== false && c !== true) flat.push(c);
+        };
+        children.forEach(push);
+        return { type, props: props || {}, children: flat };
+      }
+
+      const UNITLESS = new Set(['opacity', 'fontWeight', 'lineHeight', 'zIndex', 'flex', 'strokeWidth', 'strokeOpacity']);
+      function applyStyle(el, styleObj) {
+        if (!styleObj || typeof styleObj !== 'object') return;
+        for (const [k, v] of Object.entries(styleObj)) {
+          if (v === undefined || v === null) continue;
+          const cssVal = typeof v === 'number' && !UNITLESS.has(k) ? v + 'px' : String(v);
+          el.style[k] = cssVal;
+        }
+      }
+
+      function createMount(container) {
+        const hooks = [];
+        let hookIdx = 0;
+        let currentComp = null;
+        let currentProps = {};
+        let renderQueued = false;
+        let mountedEffects = [];
+
+        const MiniReact = {
+          Fragment,
+          createElement,
+          useState(initial) {
+            const idx = hookIdx++;
+            if (!(idx in hooks)) {
+              hooks[idx] = { value: typeof initial === 'function' ? initial() : initial };
+            }
+            const setState = (next) => {
+              const prev = hooks[idx].value;
+              const val = typeof next === 'function' ? next(prev) : next;
+              if (!Object.is(prev, val)) {
+                hooks[idx].value = val;
+                scheduleRender();
+              }
+            };
+            return [hooks[idx].value, setState];
+          },
+          useRef(initial) {
+            const idx = hookIdx++;
+            if (!(idx in hooks)) hooks[idx] = { current: initial };
+            return hooks[idx];
+          },
+          useMemo(factory, deps) {
+            const idx = hookIdx++;
+            const prev = hooks[idx];
+            const changed = !prev || !deps || !prev.deps || deps.length !== prev.deps.length || deps.some((d, i) => !Object.is(d, prev.deps[i]));
+            if (changed) {
+              hooks[idx] = { value: factory(), deps };
+            }
+            return hooks[idx].value;
+          },
+          useEffect(effect, deps) {
+            const idx = hookIdx++;
+            const prev = hooks[idx];
+            const changed = !prev || !deps || !prev.deps || deps.length !== prev.deps.length || deps.some((d, i) => !Object.is(d, prev.deps[i]));
+            if (changed) {
+              mountedEffects.push(() => {
+                if (prev && typeof prev.cleanup === 'function') prev.cleanup();
+                const cleanup = effect();
+                hooks[idx] = { deps, cleanup: typeof cleanup === 'function' ? cleanup : null };
+              });
+            }
+          },
+        };
+
+        function toDom(vnode, inSvg) {
+          if (typeof vnode === 'string' || typeof vnode === 'number') {
+            return document.createTextNode(String(vnode));
+          }
+          if (!vnode) return document.createTextNode('');
+          if (vnode.type === Fragment) {
+            const frag = document.createDocumentFragment();
+            vnode.children.forEach((c) => frag.appendChild(toDom(c, inSvg)));
+            return frag;
+          }
+          const isSvg = inSvg || SVG_TAGS.has(vnode.type);
+          const el = isSvg ? document.createElementNS(SVG_NS, vnode.type) : document.createElement(vnode.type);
+          const props = vnode.props || {};
+          for (const [key, val] of Object.entries(props)) {
+            if (key === 'key' || key === 'children' || val === undefined || val === null) continue;
+            if (key === 'style') {
+              applyStyle(el, val);
+            } else if (key.startsWith('on') && typeof val === 'function') {
+              el.addEventListener(key.slice(2).toLowerCase(), val);
+            } else if (key === 'checked' || key === 'value') {
+              el[key] = val;
+              if (key === 'value' && el.tagName === 'SELECT') el.value = String(val);
+            } else if (key === 'className') {
+              el.setAttribute('class', String(val));
+            } else if (typeof val === 'boolean') {
+              if (val) el.setAttribute(key, '');
+            } else {
+              el.setAttribute(key, String(val));
+            }
+          }
+          vnode.children.forEach((c) => el.appendChild(toDom(c, isSvg)));
+          return el;
+        }
+
+        function performRender() {
+          renderQueued = false;
+          if (!currentComp) return;
+          hookIdx = 0;
+          mountedEffects = [];
+          const tree = currentComp(currentProps);
+          const dom = toDom(tree, false);
+          container.replaceChildren(dom);
+          mountedEffects.forEach((fn) => fn());
+        }
+
+        function scheduleRender() {
+          if (renderQueued) return;
+          renderQueued = true;
+          queueMicrotask(performRender);
+        }
+
+        return {
+          React: MiniReact,
+          render(comp, props) {
+            currentComp = comp;
+            currentProps = props;
+            performRender();
+          },
+          updateProps(props) {
+            currentProps = props;
+            performRender();
+          },
+        };
+      }
+
+      // --- Mount All 4 Live Compiled Visualizations ---
+      const { aiCore, primaryPanelModule, causalPanelModule, benchmarkPanelModule, supersetModule, dsModule } = window.AetherSenseStudio;
+
+      const mPrimary = createMount(document.getElementById('mount-primary'));
+      const mCausal = createMount(document.getElementById('mount-causal'));
+      const mBench = createMount(document.getElementById('mount-benchmark'));
+      const mSuperset = createMount(document.getElementById('mount-superset'));
+
+      const PrimaryComp = primaryPanelModule.createAetherSensePanelComponent(mPrimary.React, aiCore);
+      const CausalComp = causalPanelModule.createCausalGraphPanelComponent(mCausal.React, aiCore);
+      const BenchComp = benchmarkPanelModule.createBenchmarkPanelComponent(mBench.React, aiCore);
+      const SupersetComp = supersetModule.createSupersetKostukChart(mSuperset.React, aiCore);
+
+      function datasetToGrafanaFrames(scenario) {
+        const ds = aiCore.generateSyntheticDataset(scenario, 150, 42);
+        return {
+          series: ds.series.map((s) => ({
+            name: s.name,
+            fields: [
+              { name: 'Time', type: 'time', values: s.points.map((p) => p.timestamp) },
+              { name: s.name, type: 'number', values: s.points.map((p) => p.value), config: { unit: s.unit || '' } },
+            ],
+          })),
+          rawDataset: ds,
+        };
+      }
+
+      function datasetToSupersetRows(ds) {
+        const first = ds.series[0];
+        return first.points.map((pt, i) => {
+          const row = { timestamp: pt.timestamp };
+          ds.series.forEach((s) => { row[s.name] = s.points[i].value; });
+          return row;
+        });
+      }
+
+      let activeScenario = 'cascading_failure';
+      let wsAvailable = false;
+
+      function renderAll(scenario) {
+        activeScenario = scenario;
+        const data = datasetToGrafanaFrames(scenario);
+        const primaryEl = document.getElementById('mount-primary');
+        const causalEl = document.getElementById('mount-causal');
+        const benchEl = document.getElementById('mount-benchmark');
+        const superEl = document.getElementById('mount-superset');
+
+        mPrimary.render(PrimaryComp, {
+          data,
+          width: primaryEl.clientWidth || 1200,
+          height: 430,
+          options: {
+            accentColor: '#38bdf8',
+            displayMode: 'telemetry',
+            alpha: 0.05,
+            anomalyThreshold: 0.62,
+            showConformalBand: true,
+            showBaseline: true,
+            showChangePoints: true,
+            enableWebSocket: wsAvailable,
+            wsUrl: 'ws://localhost:8091/ws',
+            compactMode: false,
+          },
+        });
+        mCausal.render(CausalComp, {
+          data,
+          width: causalEl.clientWidth || 620,
+          height: 375,
+          options: { maxCausalLag: 8, minCorrelation: 0.25 },
+        });
+        mBench.render(BenchComp, {
+          width: benchEl.clientWidth || 620,
+          height: 375,
+          options: { alpha: 0.05 },
+        });
+        mSuperset.render(SupersetComp, {
+          width: superEl.clientWidth || 1200,
+          height: 340,
+          data: datasetToSupersetRows(data.rawDataset),
+          headerText: 'Muhammet Enes Kostuk — AetherSense AI Telemetry',
+          accentColor: '#a855f7',
+          alpha: 0.05,
+          anomalyThreshold: 0.62,
+          showConformalBand: true,
+          enableWebSocket: wsAvailable,
+          wsUrl: 'ws://localhost:8091/ws',
+        });
+      }
+
+      document.querySelectorAll('button[data-scenario]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('button[data-scenario]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAll(btn.getAttribute('data-scenario'));
+        });
+      });
+
+      const dsOut = document.getElementById('ds-output');
+      const wsInd = document.getElementById('ws-indicator');
+
+      fetch('http://localhost:8091/health')
+        .then((r) => r.json())
+        .then((h) => {
+          wsAvailable = h.status === 'ok';
+          wsInd.innerHTML = '<span class="status-dot" style="background:#10b981;"></span>WS Telemetry Online (:8091)';
+          renderAll(activeScenario);
+        })
+        .catch(() => {
+          wsAvailable = false;
+          wsInd.innerHTML = '<span class="status-dot" style="background:#f59e0b;"></span>Offline Fallback Mode (run npm run demo for live WS)';
+        });
+
+      document.getElementById('btn-inject-ws').addEventListener('click', () => {
+        fetch('http://localhost:8091/api/inject?scenario=cascading_failure&duration=34', { method: 'POST' })
+          .then((r) => r.json())
+          .then((j) => { dsOut.textContent = 'Injected live WebSocket fault:\n' + JSON.stringify(j, null, 2); })
+          .catch((e) => { dsOut.textContent = 'WS server unreachable on localhost:8091 (' + e.message + '). Start with: npm run demo'; });
+      });
+
+      document.getElementById('btn-test-rest').addEventListener('click', () => {
+        fetch('http://localhost:8091/api/telemetry?points=5')
+          .then((r) => r.json())
+          .then((j) => { dsOut.textContent = 'REST JSON /api/telemetry?points=5:\n' + JSON.stringify(j, null, 2); })
+          .catch((e) => { dsOut.textContent = 'REST JSON error: ' + e.message + ' — Fallback synthetic data remains active.'; });
+      });
+
+      document.getElementById('btn-test-csv').addEventListener('click', () => {
+        fetch('http://localhost:8091/api/sample.csv')
+          .then((r) => r.text())
+          .then((csv) => {
+            const parsed = dsModule.parseCsvTelemetry(csv);
+            dsOut.textContent = 'REST CSV parsed ' + parsed.length + ' records via kostuk-aethersense-datasource:\n' + JSON.stringify(parsed.slice(-3), null, 2);
+          })
+          .catch((e) => { dsOut.textContent = 'REST CSV error: ' + e.message; });
+      });
+
+      renderAll(activeScenario);
+    })();
+  </script>
+</body>
+</html>

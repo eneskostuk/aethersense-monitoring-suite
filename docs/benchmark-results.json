@@ -1,0 +1,511 @@
+{
+  "generatedAt": "2026-12-19T12:02:24.177Z",
+  "alpha": 0.05,
+  "scenarioResults": [
+    {
+      "scenario": "normal",
+      "metrics": [
+        {
+          "detector": "Robust Z (MAD)",
+          "precision": 0,
+          "recall": 1,
+          "f1": 0,
+          "fpr": 0.002,
+          "tp": 0,
+          "fp": 1,
+          "tn": 647,
+          "fn": 0,
+          "meanDetectionDelay": null
+        },
+        {
+          "detector": "CUSUM Change-Point",
+          "precision": 0,
+          "recall": 1,
+          "f1": 0,
+          "fpr": 0.04,
+          "tp": 0,
+          "fp": 26,
+          "tn": 622,
+          "fn": 0,
+          "meanDetectionDelay": null
+        },
+        {
+          "detector": "Streaming Isolation",
+          "precision": 0,
+          "recall": 1,
+          "f1": 0,
+          "fpr": 0.002,
+          "tp": 0,
+          "fp": 1,
+          "tn": 647,
+          "fn": 0,
+          "meanDetectionDelay": null
+        },
+        {
+          "detector": "Adaptive Conformal (ACI)",
+          "precision": 0,
+          "recall": 1,
+          "f1": 0,
+          "fpr": 0.04,
+          "tp": 0,
+          "fp": 26,
+          "tn": 622,
+          "fn": 0,
+          "meanDetectionDelay": null,
+          "empiricalCoverage": 0.9475
+        },
+        {
+          "detector": "AetherSense Ensemble",
+          "precision": 0,
+          "recall": 1,
+          "f1": 0,
+          "fpr": 0.005,
+          "tp": 0,
+          "fp": 3,
+          "tn": 645,
+          "fn": 0,
+          "meanDetectionDelay": null,
+          "empiricalCoverage": 0.9475
+        }
+      ],
+      "predictedRootCause": null,
+      "groundTruthRootCause": null,
+      "rootCauseCorrect": true,
+      "empiricalCoverage": 0.9475,
+      "targetCoverage": 0.95,
+      "runtimeMs": 80.62
+    },
+    {
+      "scenario": "spike",
+      "metrics": [
+        {
+          "detector": "Robust Z (MAD)",
+          "precision": 0.667,
+          "recall": 1,
+          "f1": 0.8,
+          "fpr": 0.006,
+          "tp": 8,
+          "fp": 4,
+          "tn": 636,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "CUSUM Change-Point",
+          "precision": 0.136,
+          "recall": 1,
+          "f1": 0.239,
+          "fpr": 0.08,
+          "tp": 8,
+          "fp": 51,
+          "tn": 589,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Streaming Isolation",
+          "precision": 0.364,
+          "recall": 1,
+          "f1": 0.533,
+          "fpr": 0.022,
+          "tp": 8,
+          "fp": 14,
+          "tn": 626,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Adaptive Conformal (ACI)",
+          "precision": 0.333,
+          "recall": 1,
+          "f1": 0.5,
+          "fpr": 0.025,
+          "tp": 8,
+          "fp": 16,
+          "tn": 624,
+          "fn": 0,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9522
+        },
+        {
+          "detector": "AetherSense Ensemble",
+          "precision": 0.615,
+          "recall": 1,
+          "f1": 0.762,
+          "fpr": 0.008,
+          "tp": 8,
+          "fp": 5,
+          "tn": 635,
+          "fn": 0,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9522
+        }
+      ],
+      "predictedRootCause": "cpu_usage_pct",
+      "groundTruthRootCause": "db_queue_depth",
+      "rootCauseCorrect": false,
+      "empiricalCoverage": 0.9522,
+      "targetCoverage": 0.95,
+      "runtimeMs": 44.41
+    },
+    {
+      "scenario": "step_shift",
+      "metrics": [
+        {
+          "detector": "Robust Z (MAD)",
+          "precision": 1,
+          "recall": 0.691,
+          "f1": 0.817,
+          "fpr": 0,
+          "tp": 154,
+          "fp": 0,
+          "tn": 425,
+          "fn": 69,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "CUSUM Change-Point",
+          "precision": 0.916,
+          "recall": 0.834,
+          "f1": 0.873,
+          "fpr": 0.04,
+          "tp": 186,
+          "fp": 17,
+          "tn": 408,
+          "fn": 37,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Streaming Isolation",
+          "precision": 1,
+          "recall": 0.673,
+          "f1": 0.804,
+          "fpr": 0,
+          "tp": 150,
+          "fp": 0,
+          "tn": 425,
+          "fn": 73,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Adaptive Conformal (ACI)",
+          "precision": 0.816,
+          "recall": 0.139,
+          "f1": 0.238,
+          "fpr": 0.016,
+          "tp": 31,
+          "fp": 7,
+          "tn": 418,
+          "fn": 192,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9429
+        },
+        {
+          "detector": "AetherSense Ensemble",
+          "precision": 0.993,
+          "recall": 0.682,
+          "f1": 0.809,
+          "fpr": 0.002,
+          "tp": 152,
+          "fp": 1,
+          "tn": 424,
+          "fn": 71,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9429
+        }
+      ],
+      "predictedRootCause": "db_queue_depth",
+      "groundTruthRootCause": "db_queue_depth",
+      "rootCauseCorrect": true,
+      "empiricalCoverage": 0.9429,
+      "targetCoverage": 0.95,
+      "runtimeMs": 34.52
+    },
+    {
+      "scenario": "drift",
+      "metrics": [
+        {
+          "detector": "Robust Z (MAD)",
+          "precision": 0.681,
+          "recall": 0.701,
+          "f1": 0.691,
+          "fpr": 0.086,
+          "tp": 94,
+          "fp": 44,
+          "tn": 470,
+          "fn": 40,
+          "meanDetectionDelay": 13.5
+        },
+        {
+          "detector": "CUSUM Change-Point",
+          "precision": 0.568,
+          "recall": 0.933,
+          "f1": 0.706,
+          "fpr": 0.185,
+          "tp": 125,
+          "fp": 95,
+          "tn": 419,
+          "fn": 9,
+          "meanDetectionDelay": 4
+        },
+        {
+          "detector": "Streaming Isolation",
+          "precision": 0.816,
+          "recall": 0.53,
+          "f1": 0.643,
+          "fpr": 0.031,
+          "tp": 71,
+          "fp": 16,
+          "tn": 498,
+          "fn": 63,
+          "meanDetectionDelay": 11
+        },
+        {
+          "detector": "Adaptive Conformal (ACI)",
+          "precision": 0.639,
+          "recall": 0.515,
+          "f1": 0.57,
+          "fpr": 0.076,
+          "tp": 69,
+          "fp": 39,
+          "tn": 475,
+          "fn": 65,
+          "meanDetectionDelay": 5.5,
+          "empiricalCoverage": 0.8765
+        },
+        {
+          "detector": "AetherSense Ensemble",
+          "precision": 0.706,
+          "recall": 0.716,
+          "f1": 0.711,
+          "fpr": 0.078,
+          "tp": 96,
+          "fp": 40,
+          "tn": 474,
+          "fn": 38,
+          "meanDetectionDelay": 10.5,
+          "empiricalCoverage": 0.8765
+        }
+      ],
+      "predictedRootCause": null,
+      "groundTruthRootCause": "cpu_usage_pct",
+      "rootCauseCorrect": false,
+      "empiricalCoverage": 0.8765,
+      "targetCoverage": 0.95,
+      "runtimeMs": 54.64
+    },
+    {
+      "scenario": "oscillation",
+      "metrics": [
+        {
+          "detector": "Robust Z (MAD)",
+          "precision": 0.407,
+          "recall": 1,
+          "f1": 0.579,
+          "fpr": 0.078,
+          "tp": 33,
+          "fp": 48,
+          "tn": 567,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "CUSUM Change-Point",
+          "precision": 0.243,
+          "recall": 1,
+          "f1": 0.391,
+          "fpr": 0.167,
+          "tp": 33,
+          "fp": 103,
+          "tn": 512,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Streaming Isolation",
+          "precision": 0.297,
+          "recall": 1,
+          "f1": 0.458,
+          "fpr": 0.127,
+          "tp": 33,
+          "fp": 78,
+          "tn": 537,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Adaptive Conformal (ACI)",
+          "precision": 0.439,
+          "recall": 0.545,
+          "f1": 0.486,
+          "fpr": 0.037,
+          "tp": 18,
+          "fp": 23,
+          "tn": 592,
+          "fn": 15,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9398
+        },
+        {
+          "detector": "AetherSense Ensemble",
+          "precision": 0.371,
+          "recall": 1,
+          "f1": 0.541,
+          "fpr": 0.091,
+          "tp": 33,
+          "fp": 56,
+          "tn": 559,
+          "fn": 0,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9398
+        }
+      ],
+      "predictedRootCause": "cpu_usage_pct",
+      "groundTruthRootCause": "cpu_usage_pct",
+      "rootCauseCorrect": true,
+      "empiricalCoverage": 0.9398,
+      "targetCoverage": 0.95,
+      "runtimeMs": 52.69
+    },
+    {
+      "scenario": "cascading_failure",
+      "metrics": [
+        {
+          "detector": "Robust Z (MAD)",
+          "precision": 0.531,
+          "recall": 0.992,
+          "f1": 0.692,
+          "fpr": 0.22,
+          "tp": 129,
+          "fp": 114,
+          "tn": 404,
+          "fn": 1,
+          "meanDetectionDelay": 0.25
+        },
+        {
+          "detector": "CUSUM Change-Point",
+          "precision": 0.439,
+          "recall": 1,
+          "f1": 0.61,
+          "fpr": 0.32,
+          "tp": 130,
+          "fp": 166,
+          "tn": 352,
+          "fn": 0,
+          "meanDetectionDelay": 0
+        },
+        {
+          "detector": "Streaming Isolation",
+          "precision": 0.538,
+          "recall": 0.992,
+          "f1": 0.697,
+          "fpr": 0.214,
+          "tp": 129,
+          "fp": 111,
+          "tn": 407,
+          "fn": 1,
+          "meanDetectionDelay": 0.25
+        },
+        {
+          "detector": "Adaptive Conformal (ACI)",
+          "precision": 0.841,
+          "recall": 0.408,
+          "f1": 0.549,
+          "fpr": 0.019,
+          "tp": 53,
+          "fp": 10,
+          "tn": 508,
+          "fn": 77,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9121
+        },
+        {
+          "detector": "AetherSense Ensemble",
+          "precision": 0.537,
+          "recall": 1,
+          "f1": 0.699,
+          "fpr": 0.216,
+          "tp": 130,
+          "fp": 112,
+          "tn": 406,
+          "fn": 0,
+          "meanDetectionDelay": 0,
+          "empiricalCoverage": 0.9121
+        }
+      ],
+      "predictedRootCause": "db_queue_depth",
+      "groundTruthRootCause": "db_queue_depth",
+      "rootCauseCorrect": true,
+      "empiricalCoverage": 0.9121,
+      "targetCoverage": 0.95,
+      "runtimeMs": 45.45
+    }
+  ],
+  "aggregateAblation": [
+    {
+      "detector": "Robust Z (MAD)",
+      "precision": 0.665,
+      "recall": 0.792,
+      "f1": 0.723,
+      "fpr": 0.063,
+      "tp": 418,
+      "fp": 211,
+      "tn": 3149,
+      "fn": 110,
+      "meanDetectionDelay": 2
+    },
+    {
+      "detector": "CUSUM Change-Point",
+      "precision": 0.513,
+      "recall": 0.913,
+      "f1": 0.657,
+      "fpr": 0.136,
+      "tp": 482,
+      "fp": 458,
+      "tn": 2902,
+      "fn": 46,
+      "meanDetectionDelay": 0.57
+    },
+    {
+      "detector": "Streaming Isolation",
+      "precision": 0.64,
+      "recall": 0.741,
+      "f1": 0.687,
+      "fpr": 0.065,
+      "tp": 391,
+      "fp": 220,
+      "tn": 3140,
+      "fn": 137,
+      "meanDetectionDelay": 1.64
+    },
+    {
+      "detector": "Adaptive Conformal (ACI)",
+      "precision": 0.597,
+      "recall": 0.339,
+      "f1": 0.432,
+      "fpr": 0.036,
+      "tp": 179,
+      "fp": 121,
+      "tn": 3239,
+      "fn": 349,
+      "meanDetectionDelay": 0.79,
+      "empiricalCoverage": 0.9285
+    },
+    {
+      "detector": "AetherSense Ensemble",
+      "precision": 0.659,
+      "recall": 0.794,
+      "f1": 0.72,
+      "fpr": 0.065,
+      "tp": 419,
+      "fp": 217,
+      "tn": 3143,
+      "fn": 109,
+      "meanDetectionDelay": 1.5,
+      "empiricalCoverage": 0.9285
+    }
+  ],
+  "rootCauseAccuracy": 0.667,
+  "meanCoverage": 0.9285,
+  "meanRuntimeMs": 52.06
+}

@@ -1,0 +1,21 @@
+{
+  "name": "superset-plugin-chart-kostuk",
+  "version": "1.0.0",
+  "description": "Apache Superset 4.1 custom chart plugin with client-side Adaptive Conformal anomaly detection, causal root-cause analysis, and live WebSocket telemetry. Developed by Muhammet Enes Kostuk (2024502162), Fall 2026.",
+  "main": "lib/index.js",
+  "module": "esm/index.js",
+  "types": "lib/index.d.ts",
+  "sideEffects": false,
+  "author": "Muhammet Enes Kostuk (2024502162)",
+  "license": "MIT",
+  "files": ["esm", "lib", "src"],
+  "scripts": {
+    "build": "node ../../scripts/build-all.mjs",
+    "test": "node --test test/superset-plugin.test.mjs"
+  },
+  "peerDependencies": {
+    "@superset-ui/chart-controls": "^0.20.0",
+    "@superset-ui/core": "^0.20.0",
+    "react": "^17.0.2 || ^18.0.0"
+  }
+}

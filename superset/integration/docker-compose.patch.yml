@@ -1,0 +1,11 @@
+# Apache Superset 4.1 docker-compose.yml patch (per MIS 233.01 Final Project PDF, page 6)
+# Add :rw to every volume and mount ./root:/root:rw under x-superset-volumes.
+
+x-superset-volumes: &superset-volumes
+  # /app/pythonpath_docker will be appended to the PYTHONPATH in the final container
+  - ./docker:/app/docker:rw
+  - ./superset:/app/superset:rw
+  - ./superset-frontend:/app/superset-frontend:rw
+  - superset_home:/app/superset_home:rw
+  - ./tests:/app/tests:rw
+  - ./root:/root:rw

@@ -1,0 +1,22 @@
+apiVersion: 1
+
+datasources:
+  - name: AetherSense Live Telemetry
+    type: kostuk-aethersense-datasource
+    uid: aethersense-ds
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      apiBaseUrl: http://localhost:8091
+      wsUrl: ws://localhost:8091/ws
+      timeoutMs: 5000
+      maxRetries: 1
+      enableFallback: true
+
+  - name: Grafana TestData (Built-In)
+    type: testdata
+    uid: grafana-testdata
+    access: proxy
+    isDefault: false
+    editable: true

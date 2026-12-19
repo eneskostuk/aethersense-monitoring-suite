@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "AetherSense Causal DAG Panel (Muhammet Enes Kostuk)",
+  "id": "kostuk-causal-graph-panel",
+  "info": {
+    "description": "Interactive Granger-style lagged causal discovery and root-cause propagation DAG panel for Grafana. Developed by Muhammet Enes Kostuk (2024502162), Fall 2026.",
+    "author": {
+      "name": "Muhammet Enes Kostuk (2024502162)",
+      "url": "https://github.com/eneskostuk/aethersense-monitoring-suite"
+    },
+    "keywords": ["causal", "root-cause", "dag", "ai", "grafana-panel", "kostuk"],
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "1.0.0",
+    "updated": "2026-12-19"
+  },
+  "dependencies": { "grafanaDependency": ">=10.0.0", "plugins": [] }
+}

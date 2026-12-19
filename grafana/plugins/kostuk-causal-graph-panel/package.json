@@ -1,0 +1,9 @@
+{
+  "name": "kostuk-causal-graph-panel",
+  "version": "1.0.0",
+  "description": "Additional Grafana panel plugin: interactive causal lag root-cause DAG. Developed by Muhammet Enes Kostuk (2024502162).",
+  "author": "Muhammet Enes Kostuk (2024502162)",
+  "license": "MIT",
+  "scripts": { "build": "node ../../../scripts/build-all.mjs" },
+  "peerDependencies": { "@grafana/data": ">=10.0.0", "react": ">=18.0.0" }
+}

@@ -1,0 +1,23 @@
+name: AetherSense CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-test-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build Grafana, Superset & Preview bundles
+        run: npm run build
+      - name: Run unit and integration tests
+        run: npm test
+      - name: Verify submission manifest & attribution
+        run: npm run verify
+      - name: Run reproducible AI ablation benchmark
+        run: npm run benchmark

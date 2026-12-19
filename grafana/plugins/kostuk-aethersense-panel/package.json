@@ -1,0 +1,15 @@
+{
+  "name": "kostuk-aethersense-panel",
+  "version": "1.0.0",
+  "description": "Primary Grafana panel plugin with client-side conformal anomaly detection and live WebSocket overlay. Developed by Muhammet Enes Kostuk (2024502162).",
+  "author": "Muhammet Enes Kostuk (2024502162)",
+  "license": "MIT",
+  "scripts": {
+    "build": "node ../../../scripts/build-all.mjs"
+  },
+  "peerDependencies": {
+    "@grafana/data": ">=10.0.0",
+    "@grafana/ui": ">=10.0.0",
+    "react": ">=18.0.0"
+  }
+}

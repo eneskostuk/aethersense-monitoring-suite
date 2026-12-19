@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "AetherSense Telemetry (Muhammet Enes Kostuk)",
+  "id": "kostuk-aethersense-datasource",
+  "metrics": true,
+  "backend": false,
+  "info": {
+    "description": "Multi-mode Data Source supporting live WebSocket streaming, REST JSON/CSV ingestion, fault-scenario synthesis, aggregation/resampling ops, and in-browser AI ablation benchmarking. Developed by Muhammet Enes Kostuk (2024502162), Fall 2026.",
+    "author": {
+      "name": "Muhammet Enes Kostuk (2024502162)",
+      "url": "https://github.com/eneskostuk/aethersense-monitoring-suite"
+    },
+    "keywords": ["websocket", "rest", "csv", "telemetry", "anomaly-detection", "ai", "kostuk"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "version": "1.0.0",
+    "updated": "2026-12-19"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}
